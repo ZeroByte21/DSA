@@ -33,6 +33,36 @@ public class TwoD_Array{
             last_row--;
         }
     }
+
+    public static int Diagonal_Sum(int arr[]){
+        int sum = 0;
+        for(int i = 0;i<arr.length;i++){
+            sum += arr[i][i];
+            if(i != (matrix.length - i-1)){
+                sum += arr[i][matrix.length-i-1];
+            }
+        }
+        return sum;
+    }
+
+    public static boolean Search_Sorted_Matrix(int arr[][],int target){
+        int row = 0;
+        int col = matrix[0].length-1;
+
+        while(){
+            if(arr[row][col] == target){
+                return true;
+            }
+            else if(arr[row][col] < target){
+                row++;
+            }
+            else{
+                col--;
+            }
+        }
+    }
+
+    
     public static void main(String args[]){
         int[][] arr = {{1,2,3,4},{5,6,7,8},{9,10,11,12},{13,14,15,16}};
         Spiral_Matrix(arr);
