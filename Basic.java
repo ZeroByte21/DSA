@@ -175,7 +175,7 @@ public class Basic{
         return maxProfit;
     }
 
-        //array containing bars
+        //array containing bars with most water
         public static int maxVolume(int height[]){
             int first = 0;
             int last = height.length - 1;
