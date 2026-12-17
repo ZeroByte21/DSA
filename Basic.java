@@ -175,6 +175,25 @@ public class Basic{
         return maxProfit;
     }
 
+        //array containing bars
+        public static int maxVolume(int height[]){
+            int first = 0;
+            int last = height.length - 1;
+            int maxWater = 0;
+
+            while(first < last){
+                int currWater = (last - first) * (Math.min(height[last],height[first]));
+                maxWater = Math.max(currWater,maxWater);
+                if(height[first] < height[last]){
+                    first++;
+                }
+                else{
+                    last--;
+                }
+            }
+            return maxWater;
+        }
+
     public static void main(String agrs[]){
         int arr[] = {4, 2, 0, 6, 3, 2, 5};
         int result = Trapping_Rainwater(arr);

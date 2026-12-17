@@ -79,5 +79,5 @@ public class BitOperations{
     public static void main(String[] args) {
         int result = fast_exp(2,6);
         System.out.println(result);
-    }
+    }   
 }
