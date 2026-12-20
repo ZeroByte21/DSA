@@ -144,6 +144,150 @@ public class LeetCode {
         }
         return -1;
     }
+
+    //Median of two sorted arrays
+    public double findMedianSortedArrays1(int[] nums1, int[] nums2) {
+        int mergedArr[] = new int[nums1.length + nums2.length];
+        int i = 0,j = 0,k = 0;
+        while(k < mergedArr.length && i <nums1.length && j < nums2.length){
+            if(nums1[i] < nums2[j]){
+                mergedArr[k] = nums1[i];
+                i++;
+                k++;
+            }
+            else{
+                mergedArr[k] = nums2[j];
+                j++;
+                k++;
+            }
+        }
+
+        while(i < nums1.length){
+            mergedArr[k] = nums1[i];
+            i++;
+            k++;
+        }
+
+        while(j < nums2.length){
+            mergedArr[k] = nums2[j];
+            j++;
+            k++;
+        }
+        int m = nums1.length;
+        int n = nums2.length;
+        if(((m+n)%2) == 0){
+            int index1 = ((m+n)/2)-1;
+            int index2 = ((m+n)/2);
+            double median = (mergedArr[index1]+mergedArr[index2])/2f;
+            return median;
+        }
+        else{
+            return mergedArr[(m+n)/2];
+        }
+    }
+
+    //findMedian Sorted Arrays -- optimized Space Complexity
+    public double findMedianSortedArrays2(int[] nums1,int[] nums2){
+        int m = nums1.length;
+        int n = nums2.length;
+
+        int i = m - 1;
+        int j = n - 1;
+
+        int pass = (m + n) / 2;
+
+        int lastBigger = 0;
+        int bigger = 0;
+
+        while (pass >= 0) {
+
+            bigger = lastBigger;
+
+            if (i >= 0 && j >= 0) {
+
+                if (nums1[i] > nums2[j]) {
+                    lastBigger = nums1[i--];
+                } else {
+                    lastBigger = nums2[j--];
+                }
+
+            } else if (i >= 0) {
+                lastBigger = nums1[i--];
+
+            } else if (j >= 0) {
+                lastBigger = nums2[j--];
+            }
+
+            pass--;
+        }
+
+        if ((m + n) % 2 == 0) {
+            return ((double) lastBigger + bigger) / 2;
+        }
+
+        return lastBigger;
+    }
+
+    //Find Median Sorted Arrays -- optimized Time Complexity
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+
+        // Always binary search on the smaller array
+        if (nums1.length > nums2.length) {
+            return findMedianSortedArrays(nums2, nums1);
+        }
+
+        int m = nums1.length;
+        int n = nums2.length;
+
+        int low = 0;
+        int high = m;
+
+        int half = (m + n + 1) / 2;
+
+        while (low <= high) {
+
+            int i = (low + high) / 2;
+            int j = half - i;
+
+            // Boundary values
+            int left1 = (i == 0)
+                ? Integer.MIN_VALUE : nums1[i - 1];
+
+            int right1 = (i == m)
+                ? Integer.MAX_VALUE : nums1[i];
+
+            int left2 = (j == 0)
+                ? Integer.MIN_VALUE : nums2[j - 1];
+
+            int right2 = (j == n)
+                ? Integer.MAX_VALUE : nums2[j];
+
+            // Correct partition
+            if (left1 <= right2 && left2 <= right1) {
+
+                // Odd total elements
+                if ((m + n) % 2 != 0) {
+                    return Math.max(left1, left2);
+                }
+
+                // Even total elements
+                return ((long)Math.max(left1, left2)
+                      + Math.min(right1, right2)) / 2.0;
+            }
+
+            // Move partition left
+            else if (left1 > right2) {
+                high = i - 1;
+            }
+
+            // Move partition right
+            else {
+                low = i + 1;
+            }
+        }
+
+        return 0.0;
+    }
     public static void main(String[] args) {
         
     }
