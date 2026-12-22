@@ -288,6 +288,90 @@ public class LeetCode {
 
         return 0.0;
     }
+
+    //Palindrome Number
+    public boolean isPalindrome(int x) {
+        if(x < 0){
+            return false;
+        }
+        int reverse = 0;
+        int num = x;
+        
+        while(x > 0){
+            int lastdigit = x%10;
+            reverse = reverse * 10 + lastdigit;
+            x = x/10;
+        }
+        boolean result = reverse == num?true:false;
+        return result;
+    }
+
+    //Palindrome Number --more better approach
+    public boolean isPalindrome2(int x) {
+        if(x < 0 || ((x%10 == 0 && x != 0))){
+            return false;
+        }
+        int reverse = 0;
+        while(x > reverse){
+            int lastdigit = x%10;
+            reverse = reverse * 10 + lastdigit;
+            x = x / 10;
+        }
+
+        if(x == reverse || x == reverse/10){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    //Remove Duplicates from Sorted Array
+    public int removeDuplicates(int[] nums) {
+
+        if(nums.length == 0){
+            return 0;
+        }
+
+        int first = 0;
+        int next = 1;
+
+        while(next < nums.length){
+
+            if(nums[first] != nums[next]){
+                first++;
+                nums[first] = nums[next];
+            }
+
+            next++;
+        }
+
+        return first + 1;
+    }
+
+    public int reverse(int x) {
+        int reverse = 0;
+
+        while (x != 0) {
+            int digit = x % 10;
+
+            // Check overflow before multiplication
+            if (reverse > Integer.MAX_VALUE / 10 ||
+                (reverse == Integer.MAX_VALUE / 10 && digit > 7)) {
+                return 0;
+            }
+
+            if (reverse < Integer.MIN_VALUE / 10 ||
+                (reverse == Integer.MIN_VALUE / 10 && digit < -8)) {
+                return 0;
+            }
+
+            reverse = reverse * 10 + digit;
+            x /= 10;
+        }
+
+        return reverse;
+    }
     public static void main(String[] args) {
         
     }
