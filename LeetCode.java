@@ -349,6 +349,7 @@ public class LeetCode {
         return first + 1;
     }
 
+    //Reverse Integer
     public int reverse(int x) {
         int reverse = 0;
 
@@ -372,6 +373,55 @@ public class LeetCode {
 
         return reverse;
     }
+
+    //spiral matrix
+    
+class Solution {
+    public List<Integer> spiralOrder(int[][] matrix) {
+
+        int first_row = 0;
+        int first_col = 0;
+
+        int end_row = matrix.length - 1;
+        int end_col = matrix[0].length - 1;
+
+        List<Integer> result = new ArrayList<>();
+
+        while (first_row <= end_row && first_col <= end_col) {
+
+            // 1. Traverse top row
+            for (int i = first_col; i <= end_col; i++) {
+                result.add(matrix[first_row][i]);
+            }
+            first_row++;
+
+            // 2. Traverse right column
+            for (int i = first_row; i <= end_row; i++) {
+                result.add(matrix[i][end_col]);
+            }
+            end_col--;
+
+            // 3. Traverse bottom row
+            if (first_row <= end_row) {
+                for (int i = end_col; i >= first_col; i--) {
+                    result.add(matrix[end_row][i]);
+                }
+                end_row--;
+            }
+
+            // 4. Traverse left column
+            if (first_col <= end_col) {
+                for (int i = end_row; i >= first_row; i--) {
+                    result.add(matrix[i][first_col]);
+                }
+                first_col++;
+            }
+        }
+
+        return result;
+    }
+}
+
     public static void main(String[] args) {
         
     }
