@@ -375,8 +375,6 @@ public class LeetCode {
     }
 
     //spiral matrix
-    
-class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
 
         int first_row = 0;
@@ -420,8 +418,104 @@ class Solution {
 
         return result;
     }
-}
 
+    //Single Number
+    public int singleNumber(int[] nums) {
+        int result = 0;
+        for(int i = 0;i<nums.length;i++){
+            result = result ^ nums[i];
+        }
+        return result;
+    }
+
+    //merge two sorted arrays
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int j = m+n-1;
+        int i = m-1;
+        int k = n-1;
+
+        while(i >= 0 && k >= 0){
+            if(nums1[i] >= nums2[k]){
+                nums1[j] = nums1[i];
+                i--;
+                j--;
+            }
+            else if(nums1[i] < nums2[k]){
+                nums1[j] = nums2[k];
+                k--;
+                j--;
+            }
+        }
+
+        while(i >= 0){
+            nums1[j] = nums1[i];
+            j--;
+            i--;
+        }
+
+        while(k >= 0){
+            nums1[j] = nums2[k];
+            k--;
+            j--;
+        }
+    }
+
+    //Pow(x,n) using binary exponentiation but it didnt worked because of floating point precision issues
+    public double myPow(double x, int n) {
+
+        long power = n;
+        if(power < 0) {
+            x = 1 / x;
+            power = -power;
+        }
+
+        double ans = 1.0;
+
+        while(power > 0) {
+            if((power & 1) == 1) {
+                ans *= x;
+            }
+
+            x *= x;
+            power >>= 1;
+        }
+
+        return ans;
+    }
+
+    //Pow(x,n) using recursion
+    public double myPow3(double x, int n) {
+
+        // long handles Integer.MIN_VALUE safely
+        long N = Math.abs((long) n);
+
+        double ans = recursion(x, N);
+
+        // x^-n = 1 / x^n
+        return n < 0 ? 1 / ans : ans;
+    }
+
+    public double recursion(double x, long n) {
+
+        // Base case
+        if (n == 0) {
+            return 1;
+        }
+
+        // Reduce problem size by half
+        double temp = recursion(x, n / 2);
+
+        if (n % 2 == 0) {
+
+            // x^n = x^(n/2) × x^(n/2)
+            return temp * temp;
+
+        } else {
+
+            // x^n = x × x^(n/2) × x^(n/2)
+            return x * temp * temp;
+        }
+    }
     public static void main(String[] args) {
         
     }
