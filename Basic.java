@@ -194,6 +194,14 @@ public class Basic{
             return maxWater;
         }
 
+        //Find that one element which appears only one time while every other element appears twice
+        public static int get_elem(int arr[]){
+            int result = 0;
+            for(int i = 0;i<arr.length;i++){
+                result = result ^ arr[i];
+            }
+            return result;
+        }
     public static void main(String agrs[]){
         int arr[] = {4, 2, 0, 6, 3, 2, 5};
         int result = Trapping_Rainwater(arr);
