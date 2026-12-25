@@ -516,6 +516,114 @@ public class LeetCode {
             return x * temp * temp;
         }
     }
+
+    //Majority Element -- most optimal
+    public int majorityElement(int[] nums) {
+        int count = 1;
+        int candidate = nums[0];
+
+        for(int i = 1;i<nums.length;i++){
+            if(nums[i] == candidate){
+                count++;
+            }
+            else{
+                count--;
+                if(count == 0){
+                    candidate = nums[i];
+                    count = 1;
+                }
+            }
+        }
+        return candidate;
+    }
+
+    //sort colors 
+    public void sortColors(int[] nums) {
+        int left = 0;
+        int right = nums.length-1;
+        int mid = 0;
+
+        while(mid <= right){
+            if(nums[mid] == 0){
+                //swap
+                int temp = nums[mid];
+                nums[mid] = nums[left];
+                nums[left] = temp;
+                left++;
+                mid++;
+            } 
+            else if(nums[mid] == 1){
+                mid++;
+            }
+            else{
+                //swap
+                int temp = nums[mid];
+                nums[mid] = nums[right];
+                nums[right] = temp;
+                right--;
+            }
+        }
+    }
+
+    //4sum
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        Arrays.sort(nums);
+
+        int n = nums.length;
+
+        for (int i = 0; i < n - 3; i++) {
+
+            if (i > 0 && nums[i] == nums[i - 1])
+                continue;
+
+            for (int j = i + 1; j < n - 2; j++) {
+
+                if (j > i + 1 && nums[j] == nums[j - 1])
+                    continue;
+
+                int left = j + 1;
+                int right = n - 1;
+
+                while (left < right) {
+
+                    long sum = (long) nums[i] + nums[j]
+                             + nums[left] + nums[right];
+
+                    if (sum == target) {
+
+                        result.add(Arrays.asList(
+                            nums[i], nums[j],
+                            nums[left], nums[right]
+                        ));
+
+                        left++;
+                        right--;
+
+                        while (left < right &&
+                               nums[left] == nums[left - 1])
+                            left++;
+
+                        while (left < right &&
+                               nums[right] == nums[right + 1])
+                            right--;
+
+                    } 
+                    else if (sum < target) {
+                        left++;
+                    } 
+                    else {
+                        right--;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
     public static void main(String[] args) {
         
     }
