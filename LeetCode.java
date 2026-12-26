@@ -624,6 +624,83 @@ public class LeetCode {
         return result;
     }
 
+    //3Sum
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> list = new ArrayList<>();
+        Arrays.sort(nums);
+        for(int i = 0; i < nums.length - 2; i++){
+            if(i > 0 && nums[i] == nums[i-1]){
+                continue;
+            }
+            int target = -nums[i];
+            int left = i + 1;
+            int right = nums.length - 1;
+            while(left < right){
+                int sum = nums[left] + nums[right];
+                if(sum == target){
+                    list.add(Arrays.asList(nums[i], nums[left], nums[right]));
+                    left++;
+                    right--;
+                    while(left < right && nums[left] == nums[left-1]){
+                        left++;
+                    }
+                    while(left < right && nums[right] == nums[right+1]){
+                        right--;
+                    }
+                }
+                else if(sum < target){
+                    left++;
+                }
+                else{
+                    right--;
+                }
+            }
+        }
+        return list;
+    }
+
+    // search a 2D matrix
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int m = matrix.length;
+        int n = matrix[0].length;
+        int left = 0;
+        int right = m * n - 1;
+        while(left <= right){
+            int mid = left + (right - left)/2;
+            int row = mid/n;
+            int col = mid%n;
+
+            if(matrix[row][col] == target){
+                return true;
+            }
+            else if(matrix[row][col] < target){
+                left = mid + 1;
+            }
+            else{
+                right = mid - 1;
+            }
+        }
+        return false;
+    }
+
+    //search in a 2d matrix -II
+    public boolean searchMatrix2(int[][] matrix, int target) {
+        int row = 0;
+        int col = matrix[0].length-1;
+
+        while(row < matrix.length && col >= 0){
+            if(matrix[row][col] == target){
+                return true;
+            }
+            else if(matrix[row][col] > target){
+                col--;
+            }
+            else{
+                row++;
+            }
+        }
+        return false;
+    }
     public static void main(String[] args) {
         
     }
