@@ -701,6 +701,109 @@ public class LeetCode {
         }
         return false;
     }
+
+    //set matrix zeroes :-- brute force approach
+    public void setZeroes(int[][] matrix) { 
+        for(int i = 0;i<matrix.length;i++){
+            for(int j = 0;j<matrix[0].length;j++){
+                if(matrix[i][j] == 0){
+                    for(int k = 0;k<matrix[0].length;k++){
+                        if(k != j && matrix[i][k] != 0){
+                            matrix[i][k] = -1;
+                        }
+                    }
+                    for(int k = 0;k<matrix.length;k++){
+                        if(k != i && matrix[k][j] != 0){
+                            matrix[k][j] = -1;
+                        }
+                    }
+                }
+            }
+        }
+
+        for(int i = 0;i<matrix.length;i++){
+            for(int j = 0;j<matrix[0].length;j++){
+                if(matrix[i][j] == -1){
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+
+
+    }
+
+    //better approach for set matrix zeroes
+    public void setZeroes2(int[][] matrix) {
+        int row[] = new int[matrix.length];
+        int col[] = new int[matrix[0].length];
+
+        for(int i = 0;i<matrix.length;i++){
+            for(int j = 0;j<matrix[0].length;j++){
+                if(matrix[i][j] == 0){
+                    row[i] = 1;
+                    col[j] = 1;
+                }
+            }
+        }   
+
+        for(int i = 0;i<matrix.length;i++){
+            for(int j = 0;j<matrix[0].length;j++){
+                if(row[i] == 1 || col[j] == 1){
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+    }
+
+    //Optimized approach for set matrix zeroes
+    public void setZeroes(int[][] matrix) {
+
+        boolean firstRow = false;
+        boolean firstCol = false;
+        int n = matrix[0].length;
+        int m = matrix.length;
+
+        for(int j = 0; j < matrix[0].length; j++){
+            if(matrix[0][j] == 0){
+                firstRow = true;
+            }
+        }
+
+        for(int i = 0; i < matrix.length; i++){
+            if(matrix[i][0] == 0){
+                firstCol = true;
+            }
+        }
+
+        for(int i = 1;i<matrix.length;i++){
+            for(int j = 1;j<matrix[0].length;j++){
+                if(matrix[i][j] == 0){
+                    matrix[i][0] = 0;
+                    matrix[0][j] = 0;
+                }
+            }
+        }   
+
+        for(int i = 1;i<matrix.length;i++){
+            for(int j = 1;j<matrix[0].length;j++){
+                if(matrix[i][0] == 0 || matrix[0][j] == 0){
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+
+         if(firstRow){
+            for(int j = 0; j < n; j++){
+                matrix[0][j] = 0;
+            }
+        }
+
+        if(firstCol){
+            for(int i = 0; i < m; i++){
+                matrix[i][0] = 0;
+            }
+        }
+    }
     public static void main(String[] args) {
         
     }
