@@ -804,6 +804,49 @@ public class LeetCode {
             }
         }
     }
+
+    //Next Permutation
+    public void nextPermutation(int[] nums) {
+
+        int i = nums.length - 1;
+
+        // Step 1: Find breaking point
+        while(i > 0 && nums[i-1] >= nums[i]){
+            i--;
+        }
+
+        // Step 2: If no breaking point, reverse entire array
+        if(i == 0){
+            reverse(nums, 0, nums.length - 1);
+            return;
+        }
+
+        // Step 3: Find closest greater element
+        int j = nums.length - 1;
+
+        while(j >= i && nums[j] <= nums[i-1]){
+            j--;
+        }
+
+        // Step 4: Swap
+        int temp = nums[i-1];
+        nums[i-1] = nums[j];
+        nums[j] = temp;
+
+        // Step 5: Reverse suffix
+        reverse(nums, i, nums.length - 1);
+    }
+
+    public void reverse(int[] nums, int left, int right){
+        while(left < right){
+            int temp = nums[left];
+            nums[left] = nums[right];
+            nums[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
     public static void main(String[] args) {
         
     }
