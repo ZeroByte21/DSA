@@ -9,7 +9,7 @@ public class Strings{
     }
 
     //using StringBuilder
-    public static StringBuilder Substring(String str, int si,int ei){
+    public static StringBuilder Substring1(String str, int si,int ei){
         StringBuilder sb = new StringBuilder("");
         for(int i = si;i<ei;i++){
             sb.append(str.charAt(i));

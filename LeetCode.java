@@ -847,6 +847,59 @@ public class LeetCode {
             right--;
         }
     }
+
+    //Product of Array Except Self
+    public int[] productExceptSelf(int[] nums) {
+        int[] answer = new int[nums.length];
+        int largest = 1;
+        boolean arrContainsZero = false;
+        for(int i = 0;i<nums.length;i++){
+            if(nums[i] != 0){
+                largest = largest * nums[i];
+            }
+            else{
+                arrContainsZero = true;
+            }
+        }
+
+        if(arrContainsZero){
+            for(int i = 0;i<nums.length;i++){
+                if(nums[i] != 0){
+                    answer[i] = 0;
+                }
+                else{
+                    answer[i] = largest;
+                }
+            }
+        }
+        else{
+            for(int i = 0;i<nums.length;i++){
+                answer[i] = largest/nums[i];
+            }
+        }
+        return answer;
+    }
+
+    //more optimized approach for product of array except self
+    public int[] productExceptSelf2(int[] nums) {
+        int answer[] = new int[nums.length];
+        for(int i = 0;i<answer.length;i++){
+            answer[i] = 1;
+        }
+        int curr = 1;
+        for(int i = 0;i<nums.length;i++){
+            answer[i] *= curr;
+            curr *= nums[i];
+        }
+
+        curr = 1;
+        for(int i = nums.length - 1;i>=0;i--){
+            answer[i] *= curr;
+            curr *= nums[i];
+        }
+
+        return answer;
+    }
     public static void main(String[] args) {
         
     }
