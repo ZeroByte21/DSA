@@ -900,6 +900,74 @@ public class LeetCode {
 
         return answer;
     }
+
+    //merge overlapping intervals
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals,(a,b) -> Integer.compare(a[0],b[0]));
+
+        List<int[]> list = new ArrayList<>();
+
+        int[] prev = intervals[0];
+        for(int i = 1;i<intervals.length;i++){
+            int[] interval = intervals[i];
+            if(interval[0] <= prev[1]){
+                prev[1] = Math.max(prev[1],interval[1]);
+            }
+            else{
+                list.add(prev);
+                prev = interval;
+            }
+        }
+        list.add(prev);
+        return list.toArray(new int[list.size()][]);
+    }
+
+    //Longest Substring Without Repeating Characters
+    public int lengthOfLongestSubstring(String s) {
+        boolean[] arr = new boolean[256];
+
+        int left = 0;
+        int right = 0;
+        int maxCount = 0;
+
+        while(right < s.length()){
+            if(!arr[s.charAt(right)]){
+                arr[s.charAt(right)] = true;
+                maxCount = Math.max(maxCount,right-left+1);
+                right++;
+            }
+            else{
+                arr[s.charAt(left)] = false;
+                left++;
+            }
+        }
+        return maxCount;
+    }
+
+    //sub array sum equals k    :-- brute force approach
+    public int subarraySum(int[] nums, int k) {
+        int prefSum[] = new int[nums.length];
+        prefSum[0] = nums[0];
+
+        for(int i = 1;i<nums.length;i++){
+            prefSum[i] = prefSum[i-1] + nums[i];
+        }
+
+        int count = 0;
+        for(int i = 0;i<nums.length;i++){
+            int currSum = 0;
+            for(int j = i;j<nums.length;j++){
+                currSum = i == 0?prefSum[j] : prefSum[j]-prefSum[i-1];
+                if(currSum == k){
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    //sub array sum equals k -- optimized approach
+    
     public static void main(String[] args) {
         
     }
