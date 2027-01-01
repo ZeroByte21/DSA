@@ -990,6 +990,96 @@ public class LeetCode {
 
         return count;
     }
+
+    // Valid Palindrome
+    public boolean isPalindrome(String s) {
+        int left = 0;
+        int right = s.length()-1;
+        String newStr = s.toLowerCase();
+        while(left < right){
+            while(left < right && !Character.isLetterOrDigit(newStr.charAt(left))){
+                left++;
+            }
+            while( left < right && !Character.isLetterOrDigit(newStr.charAt(right))){
+                right--;
+            }
+            if(newStr.charAt(left) != newStr.charAt(right)){
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    //optimal
+    public boolean isPalindrome(String s) {
+        int left = 0;
+        int right = s.length() - 1;
+
+        while (left < right) {
+
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
+
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
+
+            char l = Character.toLowerCase(s.charAt(left));
+            char r = Character.toLowerCase(s.charAt(right));
+
+            if (l != r) {
+                return false;
+            }
+
+            left++;
+            right--;
+        }
+
+        return true;
+    }
+
+    //Anagrams
+    public boolean isAnagram(String s, String t) {
+
+        if(s.length() != t.length()){
+            return false;
+        }
+
+        char arr1[] = s.toCharArray();
+        char arr2[] = t.toCharArray();
+
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+
+        return Arrays.equals(arr1, arr2);
+    }
+
+    public boolean isAnagram(String s, String t) {
+
+        if(s.length() != t.length()){
+            return false;
+        }
+
+        int[] freq = new int[26];
+
+        for(int i = 0; i < s.length(); i++){
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+
+        for(int count : freq){
+            if(count != 0){
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    
     public static void main(String[] args) {
         
     }
