@@ -1079,7 +1079,31 @@ public class LeetCode {
         return true;
     }
 
-    
+    //String Compression
+    public int compress(char[] chars) {
+        int write = 0;
+        int left = 0;
+        
+        while(left < chars.length){
+            char currChar = chars[left];
+            int count = 0;
+            while(left < chars.length && chars[left] == currChar){
+                count++;
+                left++;
+            }
+            chars[write] = currChar;
+            write++;
+
+            if(count > 1){
+                String s = String.valueOf(count);
+                for(int j = 0; j < s.length(); j++){
+                    chars[write] = s.charAt(j);
+                    write++;
+                }
+            }
+        }
+        return write;
+    }
     public static void main(String[] args) {
         
     }
