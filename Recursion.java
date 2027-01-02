@@ -145,8 +145,52 @@ public class Recursion {
         //logic
         return tilling_prob(n-1) + tilling_prob(n-2);
     }
+
+    //Remove duplicates from a string
+    public static void remove(String str,int idx,StringBuilder newStr,boolean map[]){
+        //base case
+        if(idx == str.length()){
+            System.out.println(newStr);
+            return;
+        }
+        //logic
+        char currChar = str.charAt(idx);
+        if(map[currChar - 'a'] == true){
+            remove(str,idx+1,newStr,map);
+        }
+        else{
+            map[currChar - 'a'] = true;
+            remove(str, idx+1, newStr.append(currChar), map);
+        }
+    }
+
+    //Friends Pairing Problem
+    public static int pairing(int n){
+        //base case
+        if(n == 1 || n == 2){
+            return n;
+        }
+        //logic
+        int single = pairing(n-1);
+        int pair = (n-1) * pairing(n-2);
+
+        return single +  pair;
+    }
+
+    //print binary string without consecutive ones of size N
+    public static void binaryString(int n,int lastPlaced,String newStr){
+        //base case
+        if(n == 0){
+            System.out.println(newStr);
+            return;
+        }
+        //main logic
+        binaryString(n-1, 0, newStr+"0");
+        if(lastPlaced == 0){
+            binaryString(n-1, 1, newStr+"1");
+        }
+    }
     public static void main(String args[]){
-        int result = tilling_prob(3);
-        System.out.println(result);
+        binaryString(3, 0, "");
     }
 }
